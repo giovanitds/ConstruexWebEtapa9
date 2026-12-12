@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construex Web — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Constru<span>ex</span></div>
+      <ul class="nav-menu">
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="produtos.html">Produtos / Estoque</a></li>
+        <li><a href="vendas.html">Vendas / PDV</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <span id="perfilAtual">Perfil: Gerente</span>
+        <strong id="usuarioAtual">Usuário: Admin</strong>
+        <a href="index.html" class="btn btn-secondary btn-block">Sair</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Painel Geral</h1>
+          <p>Resumo operacional, faturamento e alertas críticos de estoque</p>
+        </div>
+        <a href="vendas.html" class="btn btn-primary">+ Nova Venda</a>
+      </header>
+
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <span>Faturamento Total</span>
+          <strong id="kpiFaturamento">R$ 0,00</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Total de Vendas</span>
+          <strong id="kpiVendas">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Clientes Ativos</span>
+          <strong id="kpiClientes">0</strong>
+        </article>
+        <article class="kpi-card alert-card">
+          <span>Alertas Estoque (&lt; 5 un.)</span>
+          <strong id="kpiAlertas">0</strong>
+        </article>
+      </section>
+
+      <section class="panel-card">
+        <h2>Alertas de Reposição de Estoque (Menos de 5 Unidades)</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Preço Unit.</th>
+                <th>Estoque Atual</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaAlertasBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/validacoes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

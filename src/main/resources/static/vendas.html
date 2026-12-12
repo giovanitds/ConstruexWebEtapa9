@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construex Web — Vendas / PDV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="vendas">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Constru<span>ex</span></div>
+      <ul class="nav-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="clientes.html">Clientes</a></li>
+        <li><a href="produtos.html">Produtos / Estoque</a></li>
+        <li><a href="vendas.html" class="active">Vendas / PDV</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <span id="perfilAtual">Perfil: Gerente</span>
+        <strong id="usuarioAtual">Usuário: Admin</strong>
+        <a href="index.html" class="btn btn-secondary btn-block">Sair</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Registro de Vendas (PDV)</h1>
+          <p>Cálculo automático de subtotais, validação de saldo e baixa de estoque</p>
+        </div>
+      </header>
+
+      <section class="panel-card">
+        <h2>Montar Pedido</h2>
+        <div id="vendaFeedback" class="feedback-msg" role="alert"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="selectClienteVenda">Cliente</label>
+            <select id="selectClienteVenda"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="formaPagamento">Forma de Pagamento</label>
+            <select id="formaPagamento">
+              <option value="Pix">Pix</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="formAdicionarItem" class="form-row" novalidate>
+          <div class="form-group">
+            <label for="selectProdutoVenda">Produto Disponível</label>
+            <select id="selectProdutoVenda"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="qtdItemVenda">Quantidade</label>
+            <div style="display: flex; gap: 0.6rem;">
+              <input type="number" id="qtdItemVenda" min="1" value="1" required>
+              <button type="submit" class="btn btn-secondary">Adicionar Item</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Preço Unit.</th>
+                <th>Qtd.</th>
+                <th>Subtotal</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaItensPedidoBody"></tbody>
+          </table>
+        </div>
+
+        <div class="order-summary">
+          <div class="total-box">
+            Total do Pedido: <span id="valorTotalPedido">R$ 0,00</span>
+          </div>
+          <button type="button" id="btnFinalizarVenda" class="btn btn-primary">Finalizar Venda</button>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Histórico de Vendas Realizadas</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th># Pedido</th>
+                <th>Cliente</th>
+                <th>Pagamento</th>
+                <th>Itens</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaHistoricoVendasBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/validacoes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
